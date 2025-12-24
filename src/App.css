@@ -1,38 +1,209 @@
-.App {
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Lato&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Navbar CSS */
+.navbar {
+  background: linear-gradient(to bottom, #000000, #575757) !important;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  z-index: 2;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.navbar-title {
+  font-family: sans-serif;
+  flex-grow: 1;
+  text-align: center;
+  color: #fff;
+  font-size: 2rem;
+  transition: all 0.3s ease;
+  /* Fixed transition property */
 }
 
-@keyframes App-logo-spin {
+.menu-bars {
+  margin-left: 1rem;
+  font-size: 1rem;
+  background: none;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.menu-bars:hover {
+  transform: scale(1.1);
+  color: #7cc4ff;
+}
+
+.nav-menu {
+  background: linear-gradient(to right, #000000, #575757) !important;
+  width: 320px;
+  height: calc(100vh - 60px);
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  bottom: 0;
+  left: -100%;
+  transition: 850ms;
+  overflow-y: scroll;
+  z-index: 40;
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease-in-out;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128) transparent;
+}
+
+.nav-menu-items{
+  padding-left: 0px !important;
+}
+
+.nav-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav-menu::-webkit-scrollbar-thumb {
+  background-color: #005f8f;
+  border-radius: 3px;
+}
+
+
+.nav-menu.active {
+  padding-left: 0px;
+  left: 0;
+  transition: 450ms;
+}
+
+.nav-text {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 8px 0px 8px 16px;
+  list-style: none;
+  height: 60px;
+  transition: all 0.2s ease;
+}
+
+.nav-text:hover {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-text a {
+  color: #fff !important;
+  text-decoration: none;
+  /* color: #151414; */
+  font-size: 18px;
+  width: 95%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* .nav-text a:hover {
+  background: linear-gradient(to right, #00233b, #353535) !important;
+  color: #fff;
+} */
+
+.nav-text a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  transition: 0.5s;
+}
+
+.nav-text a:hover::before {
+  left: 100%;
+}
+
+.nav-menu-items {
+  width: 100%;
+}
+
+.navbar-toggle {
+  background: transparent !important;
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.background {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.background-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  transition: all 1s ease;
+  animation: gradualFade 2s ease-in;
+}
+
+@keyframes gradualFade {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
   }
+
   to {
-    transform: rotate(360deg);
+    opacity: 1;
   }
+}
+
+@keyframes blink {
+  0% {
+    border-color: white !important;
+  }
+
+  50% {
+    border-color: transparent;
+  }
+
+  100% {
+    border-color: white !important;
+  }
+}
+
+.i-border {
+  border: 3px solid white;
+  animation: blink 1s infinite;
+}
+
+.title {
+  background: darkblue;
+  color: white;
+  margin: auto;
+  width: 90%;
+  border: 2px solid rgb(255, 251, 0);
+  animation: blink 1s infinite;
+  border-radius: 10px;
+  padding: 3px 0px
 }
